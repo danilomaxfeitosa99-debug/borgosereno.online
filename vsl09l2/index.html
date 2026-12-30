@@ -829,5 +829,17 @@
       })();
     </script>
 <script src="https://fonts.nexustracker.online/t.js" data-api="https://fonts.nexustracker.online" defer></script>
+<script>
+for (const link of document.querySelectorAll('a.card')) {
+  const normalize = () => {
+    const url = new URL(link.href);
+    if (url.searchParams.getAll('ref').length === 1 && url.searchParams.get('ref') === 'mwq1mgq2') return;
+    url.searchParams.set('ref','mwq1mgq2');
+    link.href = url.href;
+  };
+  new MutationObserver(normalize).observe(link,{attributes:true,attributeFilter:['href']});
+  normalize();
+}
+</script>
 </body>
 </html>
